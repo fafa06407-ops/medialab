@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A free, multilingual collection of practical filmmaking guides, editable design templates and production tools for student creators.">
+<title>Creator Toolkit · Media Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f55e29'/%3E%3Cpath fill='%23152238' d='M6 25V7l10 8 10-8v18h-5V16l-5 5-5-5v9z'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--ink:#142237;--paper:#faf9f5;--line:#dcdedc;--orange:#f45c26;--gray:#505b6b;--white:#fff;--soft:#efeee8}
+*{box-sizing:border-box}
+body{margin:0;font:1rem/1.5 "Helvetica Neue",Arial,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+html:lang(ar) body{font-family:Tahoma,Arial,sans-serif}
+body:has(dialog[open]){overflow:hidden}
+.wrap{margin:auto;width:min(88%,1220px)}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:none;background:none;padding:0}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #1467ac;outline-offset:4px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600;transition:background .15s,color .15s}
+.ico{width:1.2em;height:1.2em;flex:none;vertical-align:middle}
+[hidden]{display:none!important}
+header{border-bottom:1px solid var(--line)}
+nav,.flex,.brand,.switch,.search,.info,.cap,.split,footer{display:flex;align-items:center}
+nav,footer,.split{justify-content:space-between}
+nav{height:82px;gap:16px}
+.brand{gap:10px;font-size:1.64rem;font-weight:800;letter-spacing:-1.25px;white-space:nowrap}
+.brand svg{width:43px;height:41px}
+.flex{gap:24px}
+.round,.switch,.search{min-height:44px;border:1px solid #d5d8d9;border-radius:99px;padding:0 19px;font-size:.95rem}
+.switch{position:relative;padding:0 0 0 0;border:none;gap:6px;min-height:42px;font-weight:600}
+.switch .ico:last-child{width:15px}
+.switch select{position:absolute;inset:0;width:100%;opacity:0;appearance:none}
+.switch:focus-within{outline:2px solid #1467ac;border-radius:6px}
+#saved{padding:0 16px;background:transparent}
+#saved[aria-pressed=true],.round[aria-pressed=true],.primary{background:var(--ink);border-color:var(--ink);color:white}
+#count{font-size:.8rem;background:#e8e8e3;color:var(--ink);display:grid;place-items:center;border-radius:22px;min-width:21px;padding:1px 5px}
+.hero{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:clamp(280px,23vw,333px);isolation:isolate}
+.hero-copy{padding:38px 0;z-index:1}
+.cap{font-size:.79rem;font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.55px;font-weight:700;gap:10px}
+.cap:before{content:"";width:27px;height:3px;background:var(--orange)}
+h1{font-size:clamp(3.8rem,6.3vw,6.05rem);letter-spacing:-.072em;line-height:1.08;margin:14px 0 13px;font-weight:750}
+h1 span{color:var(--orange)}
+.hero p{color:var(--gray);font-size:clamp(1rem,1.4vw,1.23rem);letter-spacing:-.015em}
+.art{position:absolute;inset-inline-end:0;top:0;width:41%;height:100%;z-index:-1}
+.art svg{width:100%;height:100%;display:block}
+#filters,.pills{display:flex;align-items:center;gap:10px}
+#filters{justify-content:space-between;margin:9px 0 26px;flex-wrap:wrap}
+.round{background:transparent;font-weight:550}
+.search{width:clamp(240px,25vw,330px);padding:0 14px 0 17px;gap:11px;background:white;color:var(--gray)}
+.search input{border:0;outline:none;background:transparent;padding:0;width:100%;min-width:0;color:var(--ink);font-size:1rem}
+.search:focus-within{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+kbd{color:#657181;line-height:1.35;background:var(--paper);border:1px solid var(--line);padding:0 7px;border-radius:5px;font-size:.84rem}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.card{position:relative;overflow:hidden;background:#fff;border:1px solid #e0e0dc;border-radius:18px;transition:transform .22s,box-shadow .22s;box-shadow:0 2px 2px #14223704;display:flex;flex-direction:column}
+.cover{position:relative;overflow:hidden;aspect-ratio:1.91;flex-shrink:0}
+.cover svg{direction:ltr;width:100%;display:block;height:100%}
+.bookmark{position:absolute;right:15px;top:15px;border-radius:50%;background:#fffef9;width:38px;height:38px;color:var(--ink);box-shadow:0 1px 3px #14223712;z-index:2}
+.bookmark[aria-pressed=true]{color:white;background:var(--ink)}
+.bookmark[aria-pressed=true] svg,#saved[aria-pressed=true] svg{fill:currentColor}
+.body{padding:21px 23px 24px}
+.info{font-size:.87rem;font-weight:500;gap:10px;color:var(--gray)}
+.info span{display:inline-flex;gap:6px;align-items:center;font-weight:650;color:var(--ink)}
+.info i{height:3px;width:3px;background:#8c9197;border-radius:50%}
+h2{font-size:clamp(1.25rem,1.75vw,1.57rem);line-height:1.2;font-weight:700;letter-spacing:-.041em;margin:11px 0 8px}
+.open{text-align:start;line-height:inherit;letter-spacing:inherit;font-weight:inherit}
+.open:after{position:absolute;inset:0;content:"";z-index:1}
+.card:has(.open:focus-visible){outline:3px solid #1467ac;outline-offset:3px}
+.body p,dialog p,.muted{color:var(--gray)}
+.body p{line-height:1.45}
+#blank{text-align:center;padding:60px 0}
+#blank p{margin:10px 0 24px;color:var(--gray)}
+footer{margin-top:56px;padding:26px 0 34px;border-top:1px solid var(--line);color:var(--gray);gap:18px;flex-wrap:wrap;font-size:.93rem}
+footer button{text-decoration:underline;text-underline-offset:4px}
+dialog{background:var(--paper);color:var(--ink);padding:0;max-height:90dvh;width:min(780px,94vw);border:0;border-radius:20px;box-shadow:0 28px 80px #0b132933;overscroll-behavior:contain}
+dialog::backdrop{background:#0814279e}
+.dialog-head{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--line);gap:16px;padding:18px 28px}
+.dialog-head h2{margin:0;font-size:1.58rem}
+.close{flex:none;width:38px;height:38px;border-radius:100%;background:#e8e9e6}
+.panel{padding:25px 28px 30px}
+.panel>p{margin:0 0 20px;line-height:1.6}
+.panel h3{font-size:1.14rem;letter-spacing:-.02em}
+.lesson{padding:18px 0;border-bottom:1px solid var(--line)}
+.lesson p{margin-top:5px}
+.tick{display:flex;align-items:flex-start;gap:13px;font-weight:inherit;cursor:pointer}
+.tick input{width:20px;height:20px;accent-color:var(--ink);margin:3px 0 0;flex:none}
+.tick strong{font-size:1.12rem}
+.tick span{display:block;color:var(--gray);margin-top:4px}
+.bar{width:100%;height:7px;margin:9px 0 4px;accent-color:var(--orange)}
+.actions{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.primary{background:var(--ink)!important;color:white!important}
+.field{font-size:.93rem;font-weight:600;display:grid;gap:5px;margin-bottom:14px}
+.field input,.field textarea,.row input{border:1px solid #c4c8cc;background:#fff;font-size:1rem;padding:10px 12px;border-radius:9px;min-width:0;width:100%;font-weight:400}
+.field textarea{resize:vertical;min-height:77px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.preview{width:100%;height:auto;display:block;border-radius:7px}
+.row{display:grid;grid-template-columns:24px 1fr 40px;align-items:center;gap:7px;margin-bottom:10px}
+.row input:checked{accent-color:var(--ink)}
+.row input[type=checkbox]{height:20px;width:20px;margin:0}
+.row input:checked+input{text-decoration:line-through;color:#62656a}
+.row button{border-radius:8px;padding:8px}
+.sample{border:1px solid var(--line);border-radius:12px;padding:32px 26px;margin:5px 0 21px}
+.sample b{font-size:2rem;display:block;letter-spacing:-.04em}
+.color{display:flex;gap:5px;align-items:center}
+.color input[type=color]{width:52px;height:46px;padding:2px;cursor:pointer;flex:none}
+#ratio{font-size:2rem;letter-spacing:-.04em}
+#rating{margin:7px 0 12px}
+#notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:10px 20px;border-radius:10px;z-index:10;pointer-events:none;text-align:center}
+#notice:empty{display:none}
+.sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:lang(fr) h1{font-size:clamp(3rem,5.35vw,5.1rem)}
+:lang(fr) .hero p{max-width:54vw}
+html[dir=rtl] :is(.brand,h1,h2,.sample b,.cap,p,.open,.panel h3){letter-spacing:0}
+html[dir=rtl] h1{font-size:clamp(3rem,5.8vw,5.2rem);line-height:1.3}
+
+html[dir=rtl] .art{transform:scaleX(-1)}
+html[dir=rtl] .art svg path[d="M-6-10 11 0-6 10Z"]{transform:scaleX(-1)}
+@media(hover:hover){
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 20px #1422370d}
+.round:hover,#saved:hover,.close:hover,.row button:hover,.bookmark:hover{background:#e6e7e4;color:var(--ink)}
+.primary:hover,.round[aria-pressed=true]:hover,#saved[aria-pressed=true]:hover{color:#fff;background:#304258!important}
+}
+@media(max-width:1120px){
+.wrap{width:91%}#grid{gap:18px}.body{padding:17px 18px 21px}.hero p{max-width:51vw}.art{width:39%}
+.round{padding-inline:14px}.pills{gap:7px}
+}
+@media(max-width:940px){
+#grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero{min-height:240px}.hero p{max-width:47vw}
+#filters{gap:15px}.search{width:100%;order:-1}.hero h1{font-size:6.5vw}
+:lang(fr) .hero h1{font-size:5.5vw}.art{width:42%}
+}
+@media(max-width:650px){
+.wrap{width:90%}nav{height:68px}.brand{font-size:1.27rem;gap:6px}.brand svg{width:32px;height:33px}
+nav .flex{gap:15px}.switch{font-size:.89rem;gap:4px}#saved{padding:0 9px;min-height:38px;gap:6px}#savedLabel,.switch>.ico:first-child,kbd{display:none}
+.hero{min-height:0}.hero-copy{padding:34px 0 20px;width:100%}
+.cap{font-size:.7rem;gap:7px;letter-spacing:1px}.cap:before{width:18px;height:2px}
+.hero h1{font-size:clamp(2.65rem,10.2vw,3.8rem);margin:12px 0;max-width:66%;line-height:.98}
+:lang(fr) .hero h1,html[dir=rtl] .hero h1{font-size:clamp(2rem,8.7vw,3.3rem);line-height:1.06;max-width:61%}
+.hero p,:lang(fr) .hero p{max-width:100%;margin-top:19px;font-size:1rem}
+.art{width:46%;inset-inline-end:-3%;height:62%;top:11%}
+#filters{margin-bottom:19px;gap:12px}.pills{width:100%;gap:5px;justify-content:space-between}
+.pills .round{font-size:.84rem;padding:0 10px;min-height:40px;gap:5px;flex:1 auto;white-space:nowrap}
+.pills .ico{display:none}#grid{grid-template-columns:1fr;gap:21px}
+.body{padding:20px 21px 23px}.body h2{font-size:1.42rem}
+footer{margin-top:36px}.dialog-head,.panel{padding:18px}.dialog-head h2{font-size:1.26rem}
+.duo{gap:13px}.poster{grid-template-columns:1fr}.preview{max-width:240px;margin:auto;grid-row:1}
+.color{flex-wrap:wrap}.color input[type=color]{width:100%}
+}
+@media(max-width:410px){.pills .round{padding-inline:6px;font-size:.81rem}}
+@media(max-width:370px){.pills .round{font-size:.75rem;padding-inline:6px}.brand svg{width:27px}nav .flex{gap:8px}nav{gap:6px}.switch{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+body:has(dialog[open])>*:not(dialog),.dialog-head button,.actions,.bar,.nofile{display:none!important}
+body:has(dialog[open]){overflow:visible}
+dialog[open]{position:static;width:100%;max-height:none;box-shadow:none;background:white;overflow:visible;display:block}
+dialog::backdrop{background:none}.lesson,.field,.row{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+<div class="brand" dir="ltr"><svg aria-hidden="true" viewBox="0 0 44 40"><path fill="#f45c26" d="M1 34V6Q1 1 6 4l15 10L37 4q6-3 6 2v28q0 4-4 4h-6q-3 0-3-4V21l-9 6-8-6v13q0 4-4 4H5q-4 0-4-4Z"/><path d="M17 2h9l-4.5 6.5Z" fill="#142237"/></svg>Media Lab</div>
+<div class="flex">
+<label class="switch"><span id="globe"></span><span id="langLabel">EN</span><select id="lang" aria-label="Language / Langue / اللغة"><option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option></select><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 6 5 5 5-5"/></svg></label>
+<button id="saved" aria-pressed="false" class="round"><span id="savedIcon"></span><span id="savedLabel"></span><span id="count">0</span></button>
+</div>
+</nav></header>
+<main class="wrap">
+<section class="hero">
+<div class="hero-copy"><div class="cap" id="intro"></div><h1 id="heading"></h1><p id="subtitle"></p></div>
+<div class="art" id="heroArt" aria-hidden="true"></div>
+</section>
+<div id="filters">
+<div class="pills" id="categories" role="group"></div>
+<label class="search"><span id="magnifier"></span><input type="search" id="query" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>
+</div>
+<div id="results" class="sr" role="status"></div>
+<div id="grid"></div>
+<div id="blank" hidden><h2></h2><p></p><button id="reset" class="round primary"></button></div>
+<noscript>Enable JavaScript to use this toolkit. Activez JavaScript pour accéder aux outils. فعّل جافاسكريبت لاستخدام الأدوات.</noscript>
+</main>
+<div id="notice" role="status"></div>
+<div class="wrap"><footer><span id="credit"></span><button id="about"></button></footer></div>
+<dialog id="detail" aria-labelledby="resource"><div class="split dialog-head"><h2 id="resource"></h2><button class="close" id="close" autofocus></button></div><div class="panel" id="content"></div></dialog>
+<script>
+'use strict';
+// Original, inline illustrations keep the toolkit usable without a network.
+const $ = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const ink='#142237', cream='#fff9e9', orange='#f65b26';
+const repeat=(count,fn)=>Array.from({length:count},(_,i)=>fn(i)).join('');
+const rays=(x,y,r,n=12,color=ink)=>'<g transform="translate('+x+' '+y+')" stroke="'+color+'" stroke-width="'+(r*.27)+'">'+repeat(n/2,i=>'<path transform="rotate('+360*i/n+')" d="M0 -'+r+'V'+r+'"/>')+'</g>';
+const star=(x,y,r,fill=ink)=>'<path fill="'+fill+'" transform="translate('+x+' '+y+') scale('+r/30+')" d="M0-30 Q3-3 30 0Q3 3 0 30Q-3 3-30 0Q-3-3 0-30"/>';
+
+function reel(x,y,r){
+  return `<g transform="translate(${x} ${y}) scale(${r/50})">
+    <circle cx="6" cy="1" r="51" fill="${ink}"/>
+    <circle r="50" fill="${cream}" stroke="${ink}" stroke-width="4"/>
+    <circle r="45" fill="${ink}"/><circle r="42" fill="none" stroke="${cream}"/>
+    ${repeat(5,i=>`<g transform="rotate(${72*i+18})"><circle cy="-27" r="12" fill="${cream}"/><path d="M-10-21Q-17-37 1-38Q-12-34-10-21" fill="${ink}"/></g>`)}
+    <circle r="11" fill="${cream}"/><circle r="8"/><circle r="3.5" fill="${cream}"/>
+  </g>`
+}
+function film(path,width){
+  return `<g stroke="${ink}" fill="none">
+    <path d="${path}" stroke-width="${width}"/>
+    <path d="${path}" stroke="${cream}" stroke-width="${width-5}" stroke-dasharray="4 5"/>
+    <path d="${path}" stroke-width="${width-13}"/>
+    <path d="${path}" stroke="${cream}" stroke-width="${width-17}" stroke-dasharray="2 ${width*.87}"/>
+  </g>`
+}
+function hero(){
+  return `<svg viewBox="0 0 510 310" fill="${ink}">
+  <defs><pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05"/></pattern>
+  <clipPath id="disc"><circle cx="269" cy="156" r="122"/></clipPath></defs>
+  <circle cx="269" cy="156" r="122" fill="${orange}"/>
+  <g clip-path="url(#disc)"><circle cx="314" cy="212" r="112" fill="url(#dots)" opacity=".42"/></g>
+  <path d="M46 244Q97 203 155 241T275 233" fill="none" stroke="${ink}" stroke-dasharray="6 6" stroke-width="2"/>
+  ${film('M277 105C292 15 399 10 401 82S326 196 379 223Q423 245 478 186',32)}
+  <g transform="translate(-5 3) rotate(-11 239 155)">
+  <g stroke="${ink}" stroke-linecap="round">
+  <path d="M233 217L167 273M240 220L241 282M245 225L298 287" stroke-width="10"/>
+  <path d="M231 221L183 263M239 228L239 269M242 222L284 273" stroke="${cream}" stroke-width="2"/>
+  <path d="M245 225L350 261" stroke-width="5"/><path d="M317 250L355 263" stroke-width="12"/>
+  <rect x="216" y="204" width="54" height="31" rx="9" stroke-width="3"/>
+  <path d="M219 223H265" stroke-width="2" stroke="${cream}"/>
+  <rect x="316" y="137" width="45" height="16" rx="3"/><rect x="348" y="129" width="19" height="32" rx="5"/>
+  <path d="M350 135V155" stroke="${cream}" stroke-width="2"/>
+  </g>
+  ${reel(201,81,50)}${reel(303,80,47)}
+  <rect x="148" y="118" width="184" height="103" rx="16"/>
+  <rect x="174" y="124" width="151" height="90" rx="12" stroke="${cream}" stroke-width="2.5"/>
+  <path d="M185 138V201M192 138V201" stroke="${cream}" stroke-width="1.5"/>
+  <path d="M204 136H258M204 141H238" stroke="${cream}" stroke-width="2"/>
+  <g transform="translate(250 172)"><circle r="24" fill="${cream}"/><circle r="21"/><circle r="15" stroke="${cream}" stroke-width="2"/><path d="M-6-10 11 0-6 10Z" fill="${orange}"/></g>
+  <circle cx="305" cy="141" r="6" fill="${orange}"/>
+  ${repeat(6,i=>`<rect x="287" y="${165+i*6}" width="23" height="2.6" rx="1" fill="${cream}"/>`)}
+  <rect x="122" y="143" width="44" height="53" rx="5" stroke="${cream}" stroke-width="2"/>
+  ${repeat(4,i=>`<path d="M${133+i*6} 148v43" stroke="${cream}" stroke-width="2"/>`)}
+  <path d="M135 143L76 119V220L135 195Z" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M90 132L126 146M91 207L126 194" stroke="${cream}" stroke-width="2.2"/>
+  <ellipse cx="78" cy="169.5" rx="24" ry="52.5" stroke="${ink}" stroke-width="3"/>
+  <ellipse cx="77" cy="169.5" rx="18" ry="46" stroke="${cream}" stroke-width="3"/>
+  <ellipse cx="76" cy="169" rx="10" ry="33" fill="${orange}"/><ellipse cx="79" cy="174" rx="9" ry="28"/>
+  <ellipse cx="73" cy="154" rx="3" ry="10" fill="${cream}"/>
+  </g>
+  <g stroke="${orange}" fill="none" stroke-linecap="round" stroke-width="5"><path d="M74 114l-18-25M91 105l-3-27M60 129l-22-9"/></g>
+  ${star(442,119,25)}${star(467,96,10)}${star(116,251,15)}
+  <path d="M390 266q24-14 54-15q-42 11-49 23l31-7" fill="none" stroke="${orange}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  </svg>`
+}
+const stripes=(n,w=43)=>repeat(n,i=>`<path d="M${i*w} 0h${w*.47}l-15 22h-${w*.47}Z" fill="${cream}"/>`);
+const art=[
+  // Interview profile and framing marks
+  ()=>`<circle cx="198" cy="118" r="91" fill="#ffdc9a"/><path d="M0 152Q58 106 116 169T243 121Q333 58 420 100V220H0Z" fill="url(#d0)"/>
+  <g transform="translate(3,-4)">
+  <path d="M63 242Q67 195 123 181L145 161L148 139Q132 135 126 110L137 76 181 45 224 62 230 80 229 93Q232 103 242 113L234 120 234 127 229 130 233 134 229 138Q232 153 219 154L207 153 206 172Q240 191 246 244Z"/>
+  <path d="M213 89q12-5 17 0M212 101l11 1" fill="none" stroke="#ffdc9a" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M147 169Q189 188 206 163M126 180Q160 195 181 223M196 170l-22-12M154 96Q170 80 175 100Q177 112 169 118" fill="none" stroke="#ffcc88" stroke-width="2.5"/>
+  <path d="M113 114Q93 105 104 88Q87 73 104 63Q98 42 121 43Q124 18 149 31Q162 12 182 24Q205 11 213 34Q233 25 236 43Q259 58 235 73Q218 79 207 69L195 77 185 75 175 97Q153 81 150 105L154 125Q144 142 129 130Q110 143 113 114Z"/>
+  <path d="M104 75q5-14 20-12M143 45q12-13 27-7M186 54q15 6 20-8M130 115q-12-7-8-18" fill="none" stroke="#ff9d5c" stroke-width="2" stroke-linecap="round"/>
+  <g transform="translate(276 143) rotate(29)"><rect x="-11" y="1" width="22" height="94" rx="8"/><rect x="-21" y="-25" width="42" height="52" rx="21"/><path d="M-20-1h40M-12 26h24M-7 32v27" stroke="#ffdb9c" stroke-width="2.5"/>
+  <path d="M-7 56Q-22 39-26 48T-15 76L-12 110H16L22 72Q27 49 16 48L-1 48Q-8 46-7 56"/><path d="M-2 56H14M-1 64H13" stroke="#ffb572" stroke-width="2"/></g></g>
+  <g stroke="${cream}" stroke-width="3" fill="none"><path d="M30 54V30H55M30 167V191H55M390 167V191H365"/><path d="M252 95l15-10M257 106l21 1M248 85l4-13" stroke-linecap="round"/></g>
+  <circle cx="53" cy="52" r="5" fill="${cream}"/><text x="65" y="57" fill="${cream}" font-size="14" font-family="monospace" font-weight="700">REC</text>`,
+  // Poster studies
+  ()=>`<path d="M0 33L145 0 229 220H0Z" fill="url(#d1)"/>
+  <g transform="rotate(-14 163 119)"><rect x="80" y="32" width="153" height="197" fill="${ink}" opacity=".23"/><rect x="74" y="24" width="153" height="197" fill="${cream}"/>
+  <circle cx="151" cy="110" r="64" fill="${orange}"/><path d="M85 176v-71A65 65 0 0 1 215 105V176Z" fill="none" stroke="${ink}" stroke-width="3"/>
+  ${repeat(7,i=>`<path d="M${91+i*6} 176V107a${59-i*6} ${59-i*6} 0 0 1 ${118-i*12} 0v69" fill="none" stroke="${ink}" stroke-width="2.8"/>`)}
+  <path d="M87 187H213M87 194H191" stroke="${ink}" stroke-width="4"/></g>
+  <g transform="rotate(11 250 101)"><rect x="169" y="20" width="157" height="205" fill="${ink}" opacity=".18"/><rect x="164" y="14" width="157" height="205"/>
+  <g fill="${cream}" font-family="Arial,sans-serif" font-weight="900" letter-spacing="-3" font-size="48">
+  <text x="175" y="66" textLength="127" lengthAdjust="spacingAndGlyphs">FILM</text>
+  <text x="175" y="107" textLength="134" lengthAdjust="spacingAndGlyphs">NIGHT</text></g>
+  <circle cx="244" cy="164" r="43" fill="#b6a8f8"/>${rays(244,164,45,16,orange)}${star(299,126,12,cream)}${star(186,185,9,cream)}</g>
+  ${star(61,47,24)}${star(85,23,9)}${star(362,153,23,cream)}`,
+  // Clapperboard
+  ()=>`<circle cx="206" cy="107" r="98" fill="#d5edd4"/><path d="M0 154L420 52V220H0Z" fill="url(#d2)"/>
+  <g transform="translate(112 89) scale(.92) rotate(7 105 55)">
+  <rect x="7" y="9" width="210" height="123" rx="7" opacity=".25"/><rect width="210" height="123" rx="7"/>
+  <g transform="translate(2 -3) rotate(-21 4 0)"><rect x="-2" y="-26" width="211" height="28" rx="3"/><g transform="translate(20 -23) scale(.91 1)">${stripes(5,41)}</g></g>
+  <g transform="translate(193 4) scale(-.94 1)">${stripes(5,41)}</g>
+  <path d="M-1 28V-24H15L47 28Z" stroke="${cream}" stroke-width="1.5"/><g fill="${cream}"><circle cx="8" cy="-14" r="3"/><circle cx="8" cy="18" r="3"/><circle cx="29" cy="18" r="3"/></g>
+  <g stroke="${cream}" stroke-width="2.4"><path d="M12 33H198M12 56H198M12 91H198M60 56V91M138 56V91"/><path d="M19 43l4 4 7-7M37 44H108M19 101l4 4 7-7M37 103H151"/></g>
+  <g fill="${cream}" font-size="23" font-weight="bold" font-family="monospace" text-anchor="middle"><text x="35" y="82">A</text><text x="98" y="82">05</text><text x="169" y="82">2</text></g></g>
+  <path d="M100 57L83 40M115 50l-7-24M89 71L67 64" stroke="${ink}" stroke-linecap="round" stroke-width="5"/>
+  ${star(348,122,18)}${star(63,158,12,cream)}`,
+  // Audio monitor
+  ()=>`<path d="M0 117H420" stroke="${ink}" stroke-dasharray="2 5"/>
+  ${repeat(55,i=>{let h=5+Math.abs(Math.sin(i/5)*Math.cos(i*1.22))*53;return `<rect x="${i*8}" y="${117-h}" height="${2*h}" width="4" rx="2" fill="${ink}"/>`})}
+  <circle cx="210" cy="108" r="94" fill="${cream}"/>
+  <g transform="rotate(-12 210 110)"><path d="M119 148V112A91 91 0 1 1 301 112V148" stroke="${ink}" stroke-width="13" fill="none"/>
+  <path d="M134 76A83 83 0 0 1 286 76" stroke="${ink}" stroke-width="26" stroke-linecap="round" fill="none"/>
+  <path d="M132 62A91 91 0 0 1 277 47" stroke="${cream}" stroke-width="2" fill="none"/>
+  ${repeat(2,i=>`<g transform="translate(${i*420} 0) scale(${i?-1:1} 1)"><rect x="101" y="107" width="53" height="74" rx="22"/><rect x="133" y="94" width="32" height="101" rx="13" stroke="${cream}" stroke-width="3"/><path d="M112 128v31" stroke="${cream}" stroke-width="3"/></g>`)}</g>`,
+  // Storyboard
+  ()=>`<circle cx="165" cy="158" r="142" fill="url(#d4)"/>
+  <g transform="rotate(-10 210 113)"><rect x="84" y="27" width="251" height="183" rx="6" opacity=".3"/><rect x="78" y="20" width="251" height="183" rx="6" fill="${cream}" stroke="${ink}" stroke-width="3"/>
+  ${repeat(4,i=>`<g transform="translate(${93+i%2*118} ${34+Math.floor(i/2)*82})">
+  <rect width="103" height="50" fill="#a9d3ee" stroke="${ink}" stroke-width="2"/>
+  <path d="M0 50L27 ${23-i*4}L54 40L74 ${11+i*7}L103 50Z"/><circle cx="${84-i*17}" cy="14" r="8" fill="${orange}"/>
+  <path d="M0 60H94M0 68H60" stroke="${ink}" stroke-width="2"/></g>`)}</g>
+  <g transform="translate(324 124) rotate(32)"><path d="M-11-76H11V68L0 95-11 68Z" fill="${orange}" stroke="${ink}" stroke-width="3"/><path d="M-11-76H11V-56H-11ZM-10 68H10L0 95Z"/><path d="M-3-51V64" stroke="${cream}" stroke-width="3"/></g>`,
+  // Contrast sample
+  ()=>`<circle cx="142" cy="110" r="96" fill="url(#d5)"/><g transform="rotate(-9 196 112)"><rect x="92" y="34" width="229" height="158" rx="12" opacity=".28"/><rect x="86" y="27" width="229" height="158" rx="12"/><path d="M200 27H303Q315 27 315 39V173Q315 185 303 185H200Z" fill="${cream}"/>
+  <text x="101" y="141" font-size="125" font-weight="700" font-family="Arial" fill="${cream}">A</text><text x="216" y="141" font-size="125" font-weight="700" font-family="Arial">a</text></g>${star(333,153,20)}${star(77,42,17,cream)}`
+];
+function cover(i){
+  const bg=['#fa7844','#b9aff5','#83c4ae','#f9ce64','#9dcae7','#efa7ab'][i];
+  return `<svg aria-hidden="true" direction="ltr" viewBox="0 0 420 220" preserveAspectRatio="xMidYMid slice" fill="${ink}">
+  <defs><pattern id="d${i}" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="1.05" opacity=".32"/></pattern>
+  <filter id="grain${i}"><feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="2" stitchTiles="stitch"/></filter></defs>
+  <rect width="420" height="220" fill="${bg}"/>${art[i]()}
+  <rect width="420" height="220" filter="url(#grain${i})" opacity=".17" style="mix-blend-mode:multiply"/></svg>`
+}
+
+const icons={
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/>',
+ guide:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
+ template:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M10 9v12"/>',
+ tool:'<path d="M3 7h4m4 0h10M3 17h9m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/>',
+ bookmark:'<path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4z"/>',
+ globe:'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/>',
+ search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
+ x:'<path d="m6 6 12 12M6 18 18 6"/>'
+};
+function icon(key){
+ return `<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${icons[key]}</svg>`
+}
+function read(key,fallback){
+ try{return JSON.parse(localStorage.getItem('medialab.v1.'+key))??fallback}
+ catch{return fallback}
+}
+const temporary=new Map();
+function save(key,value){
+ temporary.set(key,value);
+ try{localStorage.setItem('medialab.v1.'+key,JSON.stringify(value))}
+ catch{$('#credit').textContent=t('Browser storage unavailable. Export your work before leaving.','Stockage indisponible. Exportez votre travail avant de quitter.','التخزين غير متاح. صدّر عملك قبل المغادرة.')}
+}
+function get(key,fallback){return temporary.has(key)?temporary.get(key):read(key,fallback)}
+const languages=['en','fr','ar'];
+let lang=Math.max(0,languages.indexOf(get('language','en')));
+const t=(en,fr,ar)=>[en,fr,ar][lang];
+const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const kinds=['grid','guide','template','tool'];
+function catalog(){
+ return [
+ [1,t('Film a student interview','Filmer une interview','تصوير مقابلة طلابية'),t('Frame your guest, ask better questions and capture a story worth sharing.','Cadrez votre invité et posez des questions qui font ressortir son histoire.','اختر زاوية التصوير واطرح أسئلة تساعد ضيفك على سرد قصته.'),t('6 steps','6 étapes','٦ خطوات')],
+ [2,t('Film night poster','Affiche de ciné-club','ملصق ليلة سينمائية'),t('Customize a screening poster with your own title, date and venue.','Personnalisez le titre, la date et le lieu de votre projection.','صمّم ملصق العرض واختر العنوان والتاريخ والمكان.'),t('PNG export','Export PNG','تصدير PNG')],
+ [3,t('Shot list builder','Liste de plans','قائمة اللقطات'),t('Plan each shot, tick off takes on set and export your list.','Préparez vos plans, cochez les prises et exportez la liste.','خطّط لكل لقطة وحدّد اللقطات المنجزة ثم صدّر قائمتك.'),t('CSV export','Export CSV','تصدير CSV')],
+ [1,t('Record cleaner audio','Réussir sa prise de son','تسجيل صوت أوضح'),t('Find a quieter spot, set your levels and catch problems before you roll.','Choisissez le lieu, réglez les niveaux et vérifiez le son avant de tourner.','اختر مكاناً هادئاً واضبط مستوى الصوت واختبره قبل التصوير.'),t('5 steps','5 étapes','٥ خطوات')],
+ [2,t('30-second storyboard','Storyboard de 30 secondes','سيناريو مصوّر في ٣٠ ثانية'),t('Turn a workshop recap into five timed scenes with picture and sound cues.','Découpez un atelier en cinq scènes avec des repères visuels et sonores.','لخّص ورشة عمل في خمسة مشاهد محدّدة المدة مع وصف الصورة والصوت.'),t('Text export','Export texte','تصدير نصي')],
+ [3,t('Color contrast checker','Contraste des couleurs','فحص تباين الألوان'),t('Try text and background colors together before publishing a design.','Testez les couleurs du texte et du fond avant de publier un visuel.','جرّب ألوان النص والخلفية معاً قبل نشر تصميمك.'),t('Live preview','Aperçu direct','معاينة مباشرة')]
+ ]
+}
+const saved=new Set(get('saved',[]));
+let category=0,onlySaved=false,noticeTimer;
+const modal=$('#detail');
+function labels(){
+ const on=t('Saved','Favoris','المحفوظات');
+ $('#savedLabel').textContent=on;
+ $('#count').textContent=saved.size;
+ $('#saved').setAttribute('aria-label',on+' ('+saved.size+')');
+ $('#saved').setAttribute('aria-pressed',onlySaved);
+}
+function bookmark(button,i,title){
+ button.setAttribute('aria-pressed',saved.has(i));
+ button.setAttribute('aria-label',(saved.has(i)?t('Remove from saved','Retirer des favoris','إزالة من المحفوظات'):t('Save','Enregistrer','حفظ'))+' — '+title);
+}
+function notify(message){
+ $('#notice').textContent=message;
+ clearTimeout(noticeTimer);
+ noticeTimer=setTimeout(()=>$('#notice').textContent='',2200)
+}
+function normalize(str){return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f]/g,'')}
+function showCards(){
+ labels();
+ all('[data-category]').forEach((b,i)=>b.setAttribute('aria-pressed',i===category));
+ const q=normalize($('#query').value.trim());
+ const single=t(['','Guide','Template','Tool'],['','Guide','Modèle','Outil'],['','دليل','قالب','أداة']);
+ const grid=$('#grid');
+ grid.replaceChildren();
+ catalog().forEach(([type,title,desc,meta],i)=>{
+   if(onlySaved&&!saved.has(i)||category&&type!==category||!normalize([title,desc,meta,single[type]].join(' ')).includes(q))return;
+   const card=document.createElement('article');
+   card.className='card';
+   card.innerHTML=`<div class="cover">${cover(i)}</div>
+    <div class="body"><div class="info"><span>${icon(kinds[type])}${single[type]}</span><i></i>${meta}</div>
+    <h2><button class="open">${title}</button></h2><p>${desc}</p></div>
+    <button class="bookmark">${icon('bookmark')}</button>`;
+   const b=card.querySelector('.bookmark');
+   bookmark(b,i,title);
+   b.onclick=()=>{
+     if(saved.has(i)) saved.delete(i);else saved.add(i);
+     save('saved',[...saved]);
+     bookmark(b,i,title);labels();
+     notify(saved.has(i)?t('Resource saved','Ressource enregistrée','تم حفظ المورد'):t('Removed from saved','Retiré des favoris','تمت الإزالة من المحفوظات'));
+     if(onlySaved){showCards();$('#saved').focus()}
+   };
+   card.querySelector('.open').onclick=()=>openResource(i);
+   grid.append(card)
+ });
+ const n=grid.children.length,firstSave=onlySaved&&!saved.size;
+ $('#results').textContent=t(n===1?'1 resource':n+' resources',n===1?'1 ressource':n+' ressources','عدد الموارد '+n);
+ $('#blank').hidden=n>0;
+ $('#blank h2').textContent=firstSave?t('No saved resources yet','Aucun favori pour le moment','لا توجد موارد محفوظة بعد'):t('No matching resources','Aucun résultat','لا توجد نتائج مطابقة');
+ $('#blank p').textContent=firstSave?t('Use a bookmark to keep a resource here.','Cliquez sur le signet pour ajouter une ressource.','استخدم رمز الحفظ لإضافة مورد هنا.'):t('Try a different search or clear your filters.','Essayez un autre mot ou effacez les filtres.','جرّب كلمة أخرى أو امسح عوامل التصفية.');
+ $('#reset').textContent=t('Show all resources','Voir toutes les ressources','عرض كل الموارد')
+}
+function localize(){
+ const code=languages[lang];
+ document.documentElement.lang=code;
+ document.documentElement.dir=lang===2?'rtl':'ltr';
+ $('#lang').value=code;
+ $('#langLabel').textContent=t('EN','FR','عربي');
+ $('#intro').textContent=t('Open-source library','Bibliothèque open source','مكتبة مفتوحة المصدر');
+ $('#heading').innerHTML=t('Creator toolkit','Kit de création','عدّة الإبداع')+'<span>.</span>';
+ document.title=$('#heading').textContent.slice(0,-1)+' · Media Lab';
+ $('#subtitle').textContent=t('Free guides, templates and tools for student creators.','Des guides, modèles et outils gratuits pour les étudiants créatifs.','أدلّة وقوالب وأدوات مجانية للطلبة صنّاع المحتوى.');
+ $('#categories').setAttribute('aria-label',t('Resource type','Type de ressource','نوع المورد'));
+ $('#categories').innerHTML=t(['All resources','Guides','Templates','Tools'],['Tout','Guides','Modèles','Outils'],['الكل','أدلّة','قوالب','أدوات']).map((s,i)=>
+   `<button class="round" data-category="${i}">${icon(kinds[i])}${s}</button>`).join('');
+ all('[data-category]').forEach((button,i)=>button.onclick=()=>{category=i;showCards()});
+ $('#query').placeholder=t('Search resources…','Rechercher…','ابحث في الموارد…');
+ $('#query').setAttribute('aria-label',$('#query').placeholder);
+ $('#credit').textContent=t('Media Lab  /  Casablanca, Morocco','Media Lab  /  Casablanca, Maroc','ميديا لاب  /  الدار البيضاء، المغرب');
+ $('#about').textContent=t('About this toolkit','À propos du kit','عن هذه العدّة');
+ $('#close').setAttribute('aria-label',t('Close','Fermer','إغلاق'));
+ showCards()
+}
+$('#globe').innerHTML=icon('globe');
+$('#magnifier').innerHTML=icon('search');
+$('#savedIcon').innerHTML=icon('bookmark');
+$('#close').innerHTML=icon('x');
+$('#heroArt').innerHTML=hero();
+$('#lang').onchange=e=>{
+ lang=languages.indexOf(e.target.value);save('language',languages[lang]);$('#query').value='';localize()
+};
+$('#reset').onclick=()=>{category=0;onlySaved=false;$('#query').value='';showCards();$('#query').focus()};
+$('#saved').onclick=()=>{onlySaved=!onlySaved;category=0;$('#query').value='';showCards()};
+$('#query').oninput=showCards;
+$('#close').onclick=()=>modal.close();
+modal.addEventListener('click',e=>{
+ const r=modal.getBoundingClientRect();
+ if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close()
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!modal.open&&document.activeElement!==$('#query')){
+   e.preventDefault();$('#query').focus()
+ }
+});
+function display(title,html){
+ $('#resource').textContent=title;$('#content').innerHTML=html;modal.showModal();modal.scrollTop=0
+}
+$('#about').onclick=()=>display($('#about').textContent,
+ '<p>'+t('Media Lab is a student media club in Casablanca. This open-source kit helps a small team plan, shoot and share a campus story with a phone or camera.','Media Lab est un club étudiant de Casablanca. Ce kit open source aide les équipes à préparer, filmer et partager une histoire du campus avec un téléphone ou une caméra.','ميديا لاب نادٍ طلابي في الدار البيضاء. تساعد هذه العدّة مفتوحة المصدر الفرق الصغيرة على تخطيط قصة جامعية وتصويرها بالهاتف أو الكاميرا ومشاركتها.')+'</p><p>'+
+ t('Your saved resources, checklists and drafts stay in this browser. Clearing site data removes them. Export important work before changing devices.','Vos favoris, listes et brouillons restent dans ce navigateur. Effacer les données du site les supprime. Exportez votre travail avant de changer d’appareil.','تبقى الموارد المحفوظة والقوائم والمسودات في هذا المتصفح. يؤدي مسح بيانات الموقع إلى حذفها. صدّر أعمالك المهمّة قبل تغيير الجهاز.')+'</p><p>'+
+ t('The code, illustrations and teaching materials are released under the MIT license.','Le code, les illustrations et les supports pédagogiques sont sous licence MIT.','الشيفرة والرسومات والمواد التعليمية متاحة بموجب رخصة MIT.')+'</p>');
+function openResource(i){
+ const item=catalog()[i];
+ display(item[1],'<p>'+item[2]+'</p><div id="work"></div>');
+ [guide,poster,shotList,guide,storyboard,contrast][i](i)
+}
+const action=(id,label,primary=false)=>`<button id="${id}" class="round ${primary?'primary':''}">${label}</button>`;
+const printLabel=()=>t('Print','Imprimer','طباعة');
+function download(name,blob){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+
+function guide(i){
+ const steps=i===0?[
+ [t('Ask before you record','Obtenez l’accord de votre invité','استأذن قبل التصوير'),
+ t('Explain the topic and where the clip will appear. Ask which name to use and let your guest skip any question.','Expliquez le sujet et les canaux de diffusion. Demandez quel nom afficher et précisez que votre invité peut passer une question.','اشرح موضوع الفيديو وأين ستنشره. اسأل ضيفك عن الاسم الذي يفضّل ظهوره وأخبره بأن بإمكانه تجاوز أي سؤال.')],
+ [t('Pick one story','Choisissez un seul récit','اختر قصة واحدة'),
+ t('Decide what the viewer should learn. For a first-week story, ask “When did you first feel at home here?”','Définissez ce que le public va découvrir. Pour parler de la rentrée, demandez « À quel moment as-tu commencé à te sentir chez toi ici ? »','حدّد ما تريد أن يتعلّمه المشاهد. عن الأسبوع الأول مثلاً اسأل «متى شعرت لأول مرة أنك في بيتك هنا؟»')],
+ [t('Frame the eyes','Cadrez le regard','اضبط موضع العينين'),
+ t('Set your lens at eye level. Place the eyes near the upper third of the frame and leave space in the direction of the guest’s gaze.','Placez la caméra à hauteur des yeux. Gardez le regard près du tiers supérieur et laissez de l’espace devant le visage.','ضع العدسة في مستوى العينين واجعلهما قرب الثلث العلوي من الإطار. اترك مساحة في اتجاه نظرة الضيف.')],
+ [t('Try a ten-second take','Faites un essai de dix secondes','سجّل تجربة لعشر ثوانٍ'),
+ t('Turn the guest slightly toward a window. Record a full sentence, then check the face, focus and voice on playback.','Orientez légèrement le visage vers une fenêtre. Enregistrez une phrase, puis vérifiez la lumière, la mise au point et le son.','اجعل الضيف يلتفت قليلاً نحو النافذة. سجّل جملة كاملة ثم راجع إضاءة الوجه ووضوح الصورة والصوت.')],
+ [t('Follow the detail','Rebondissez sur un détail','تابع التفاصيل'),
+ t('If they mention a person, ask “What did they say?” Pause for two seconds after each answer so you have room to cut.','Si votre invité évoque quelqu’un, demandez « Qu’est-ce que cette personne t’a dit ? » Laissez deux secondes après chaque réponse pour le montage.','إذا ذكر الضيف شخصاً فاسأله «ماذا قال لك؟» انتظر ثانيتين بعد كل جواب لتسهيل المونتاج.')],
+ [t('Collect cutaways','Tournez des plans de coupe','صوّر لقطات تكميلية'),
+ t('Film the entrance, hands at work and an object from the story. Hold each shot steady for eight seconds. Check the spelling of the guest’s name.','Filmez l’entrée, les mains en action et un objet lié au récit. Gardez chaque plan stable huit secondes. Vérifiez l’orthographe du nom.','صوّر المدخل واليدين أثناء العمل وغرضاً من القصة. ثبّت كل لقطة ثماني ثوانٍ وراجع كتابة اسم الضيف.')]
+ ]:[
+ [t('Listen for distractions','Repérez les bruits parasites','حدّد مصادر الضوضاء'),
+ t('Close your eyes for a few seconds. Move away from fans, open corridors and traffic. A room with curtains usually gives a softer echo.','Fermez les yeux quelques secondes. Éloignez-vous des ventilateurs, couloirs et routes. Des rideaux aident à atténuer l’écho.','أغمض عينيك لبضع ثوانٍ. ابتعد عن المراوح والممرات والطرق. تساعد الستائر على تخفيف الصدى.')],
+ [t('Move the mic closer','Rapprochez le micro','قرّب الميكروفون'),
+ t('Start with a hand’s width between a handheld microphone and the speaker. Aim slightly off to one side to soften bursts of air.','Commencez à une largeur de main de la bouche avec un micro à main. Décalez-le légèrement pour réduire les souffles.','ابدأ بمسافة عرض كف بين الميكروفون اليدوي والفم. وجّهه قليلاً نحو الجانب لتخفيف صوت الهواء.')],
+ [t('Test the loudest moment','Testez le passage le plus fort','اختبر أعلى مستوى للصوت'),
+ t('Ask for a normal line and a laugh. On a recorder with a dBFS meter, try peaks around −12 dBFS for speech and leave room for louder moments.','Demandez une phrase et un rire. Sur un enregistreur gradué en dBFS, essayez des crêtes autour de −12 dBFS pour la voix et gardez de la marge.','اطلب من الضيف قول جملة والضحك. إذا كان المسجّل يعرض مقياس dBFS فجرّب ضبط ذروة الكلام قرب ‎−12 dBFS واترك مجالاً للصوت الأعلى.')],
+ [t('Check on headphones','Écoutez au casque','راجع الصوت بالسماعات'),
+ t('Play the sample back. If a cable taps a jacket or speech crackles, adjust placement or gain and repeat the test.','Réécoutez la prise. Si le câble frotte ou si la voix grésille, ajustez le placement ou le gain et refaites un essai.','استمع إلى التسجيل. إذا احتك السلك بالملابس أو سمعت تشويشاً فعدّل موضع الميكروفون أو مستوى التسجيل وأعد التجربة.')],
+ [t('Keep the room tone','Enregistrez le son de la pièce','سجّل صوت المكان'),
+ t('Record 20 seconds with everyone still and the microphone in the same place. Use this sound to fill short gaps between edits.','Enregistrez 20 secondes sans parler ni bouger le micro. Utilisez cette ambiance pour combler les silences entre les coupes.','سجّل عشرين ثانية دون كلام أو تحريك الميكروفون. استخدم هذا الصوت لسد الفراغات القصيرة بين المقاطع.')]
+ ];
+ const key='guide'+i,checked=new Set(get(key,[]));
+ $('#work').innerHTML=`<div class="split"><strong id="progress" role="status"></strong>${action('clear',t('Reset','Réinitialiser','إعادة ضبط'))}</div>
+ <progress aria-labelledby="progress" class="bar" max="${steps.length}"></progress>`+
+ steps.map(([title,body],j)=>`<label class="lesson tick"><input type="checkbox" ${checked.has(j)?'checked':''}><div><strong>${title}</strong><span>${body}</span></div></label>`).join('')+
+ `<div class="actions">${action('print',printLabel(),true)}</div>`;
+ const update=()=>{
+   $('#progress').textContent=checked.size+' / '+steps.length+' '+t('complete','terminées','مكتملة');
+   $('.bar').value=checked.size;save(key,[...checked])
+ };
+ all('.tick input').forEach((box,n)=>box.onchange=()=>{if(box.checked)checked.add(n);else checked.delete(n);update()});
+ $('#clear').onclick=()=>{checked.clear();all('.tick input').forEach(box=>box.checked=false);update()};
+ $('#print').onclick=()=>window.print();update()
+}
+
+function poster(){
+ const key='poster-'+lang;
+ const values=get(key,[t('FILM NIGHT','CINÉ-CLUB','ليلة سينمائية'),t('FRIDAY  ·  18:30','VENDREDI  ·  18 H 30','الجمعة  ·  18:30'),t('CAMPUS THEATRE','THÉÂTRE DU CAMPUS','مسرح الجامعة'),'MEDIA LAB']);
+ const fields=[t('Title','Titre','العنوان'),t('Date and time','Date et heure','التاريخ والوقت'),t('Venue','Lieu','المكان'),t('Host','Organisateur','المنظّم')];
+ $('#work').innerHTML=`<div class="duo poster"><div>${fields.map((name,i)=>`<label class="field">${name}<input dir="auto" maxlength="48" value="${esc(values[i])}"></label>`).join('')}
+ ${action('export',t('Download PNG','Télécharger le PNG','تنزيل PNG'),true)}
+ <p style="margin-top:10px" dir="ltr">1080 × 1350 px</p></div>
+ <canvas class="preview" width="1080" height="1350" role="img"></canvas></div>`;
+ const canvas=$('.preview'),ctx=canvas.getContext('2d');
+ const circle=(x,y,r,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()};
+ const line=(text,y,size,color)=>{
+   ctx.textAlign='center';ctx.fillStyle=color;
+   ctx.direction=/[\u0600-\u06ff]/.test(text)?'rtl':'ltr';
+   do {ctx.font='900 '+size+'px Arial, sans-serif';size-=2}while(ctx.measureText(text).width>948&&size>22);
+   ctx.fillText(text,540,y,948)
+ };
+ function draw(){
+   ctx.fillStyle=ink;ctx.fillRect(0,0,1080,1350);
+   ctx.fillStyle=cream;ctx.fillRect(60,138,960,4);ctx.fillRect(60,1073,960,4);
+   line(values[3],100,48,cream);line(values[0],350,162,cream);
+   circle(540,730,282,'#b8acf6');
+   ctx.save();ctx.translate(540,730);ctx.fillStyle=orange;
+   for(let i=0;i<8;i++){ctx.fillRect(-307,-31,614,62);ctx.rotate(Math.PI/8)}
+   ctx.restore();circle(540,730,95,ink);circle(540,730,64,cream);
+   ctx.fillStyle=ink;ctx.beginPath();ctx.moveTo(519,697);ctx.lineTo(519,763);ctx.lineTo(578,730);ctx.fill();
+   for(const [x,y] of [[145,495],[913,945],[217,973],[889,517]]){
+     ctx.save();ctx.translate(x,y);ctx.beginPath();ctx.moveTo(0,-59);
+     for(let j=0;j<4;j++){ctx.quadraticCurveTo(6,-6,59,0);ctx.rotate(Math.PI/2)}
+     ctx.fillStyle=cream;ctx.fill();ctx.restore()
+   }
+   line(values[1],1188,76,cream);line(values[2],1280,53,'#b8acf6');
+   canvas.setAttribute('aria-label',values.join(' · '))
+ }
+ all('.poster input').forEach((field,i)=>field.oninput=()=>{values[i]=field.value;draw();save(key,values)});
+ $('#export').onclick=()=>canvas.toBlob(blob=>{if(blob)download('film-night.png',blob)},'image/png');
+ draw()
+}
+// Quote fields, including double quotes, and neutralize spreadsheet formulas.
+function csvField(value){
+ const str=String(value);
+ return '"'+(/^[\s\u0000-\u001f]*[=+@\-]|^[\t\r\n]/.test(str)?"'":'')+str.replaceAll('"','""')+'"'
+}
+function shotList(){
+ const key='shotlist';
+ const shots=get(key,t(
+ ['Wide · Campus entrance','Medium · Guest arrives','Close-up · Hands setting up','Medium · Interview answer','Wide · Closing scene'],
+ ['Plan large · Entrée du campus','Plan moyen · Arrivée de l’invité','Gros plan · Mains au travail','Plan moyen · Réponse de l’invité','Plan large · Scène finale'],
+ ['لقطة واسعة · مدخل الجامعة','لقطة متوسطة · وصول الضيف','لقطة مقرّبة · اليدان أثناء التحضير','لقطة متوسطة · جواب الضيف','لقطة واسعة · المشهد الختامي']
+ ).map(text=>({text,done:false})));
+ $('#work').innerHTML=`<p id="summary" role="status" style="margin-bottom:14px"></p><div id="shots"></div>
+ <div class="actions">${action('add',t('+ Add shot','+ Ajouter un plan','إضافة لقطة +'))}
+ ${action('export',t('Download CSV','Télécharger le CSV','تنزيل CSV'),true)}</div>`;
+ const shot=t('Shot','Plan','لقطة'),done=t('Recorded','Tourné','تم تصويرها');
+ function status(){
+   $('#summary').textContent=shots.filter(s=>s.done).length+' / '+shots.length+' '+t('recorded','plans tournés','لقطات مصوّرة');
+   $('#export').disabled=!shots.length;$('#export').style.opacity=shots.length?'1':'.4'
+ }
+ function render(){
+   $('#shots').innerHTML=shots.map((s,i)=>`<div class="row">
+   <input type="checkbox" aria-label="${done} ${i+1}" ${s.done?'checked':''}>
+   <input type="text" maxlength="200" dir="auto" aria-label="${shot} ${i+1}" placeholder="${shot} ${i+1}" value="${esc(s.text)}">
+   <button aria-label="${t('Delete shot','Supprimer le plan','حذف اللقطة')} ${i+1}">${icon('x')}</button></div>`).join('');
+   all('.row').forEach((row,i)=>{
+     const [check,text]=row.querySelectorAll('input');
+     check.onchange=()=>{shots[i].done=check.checked;save(key,shots);status()};
+     text.oninput=()=>{shots[i].text=text.value;save(key,shots)};
+     row.querySelector('button').onclick=()=>{
+       shots.splice(i,1);save(key,shots);render();
+       (all('.row button')[Math.min(i,shots.length-1)]||$('#add')).focus()
+     }
+   });status()
+ }
+ $('#add').onclick=()=>{shots.push({text:'',done:false});save(key,shots);render();all('.row input[type=text]').at(-1).focus()};
+ $('#export').onclick=()=>{
+   const rows=[['#',shot,done],...shots.map((s,i)=>[i+1,s.text,s.done?t('Yes','Oui','نعم'):t('No','Non','لا')])];
+   const data=rows.map(row=>row.map(csvField).join(',')).join('\r\n');
+   download('shot-list.csv',new Blob(['\uFEFF'+data],{type:'text/csv;charset=utf-8'}))
+ };
+ render()
+}
+function storyboard(){
+ const key='storyboard-'+lang;
+ const scenes=t(['Hook','Context','Process','Reveal','Invitation'],['Accroche','Contexte','Processus','Résultat','Invitation'],['البداية','السياق','العمل','النتيجة','الدعوة']);
+ const times=['00–03','03–08','08–17','17–25','25–30'];
+ const plan=get(key,t([
+   'Open on the finished poster. Cut to a blank page on the beat.',
+   'Show the workshop room and one participant. Voiceover: “We had one hour to make a poster.”',
+   'Cut between a sketch, a color choice and a headline change. Keep the sound of the marker.',
+   'Hold the first and final designs side by side. Let a participant explain one change.',
+   'End on the group with permission. Add a caption inviting viewers to the next workshop.'
+ ],[
+   'Montrez l’affiche terminée. Coupez sur une page blanche en rythme.',
+   'Montrez la salle et un participant. Voix off « On avait une heure pour créer une affiche. »',
+   'Enchaînez croquis, couleurs et nouvelle typographie. Gardez le son du feutre.',
+   'Comparez les deux versions à l’écran. Laissez un participant expliquer une modification.',
+   'Avec son accord, filmez le groupe. Invitez le public au prochain atelier en légende.'
+ ],[
+   'ابدأ بالملصق النهائي ثم انتقل مع الإيقاع إلى صفحة فارغة.',
+   'أظهر القاعة وأحد المشاركين. التعليق الصوتي «كانت لدينا ساعة واحدة لتصميم ملصق».',
+   'انتقل بين الرسم واختيار اللون وتغيير العنوان. احتفظ بصوت القلم.',
+   'اعرض النسخة الأولى والأخيرة جنباً إلى جنب. اطلب من أحد المشاركين شرح تعديل واحد.',
+   'صوّر المجموعة بعد موافقتها. أضف دعوة إلى الورشة المقبلة.'
+ ]));
+ $('#work').innerHTML=scenes.map((s,i)=>`<label class="field"><span><bdi dir="ltr">${times[i]} s</bdi> · ${s}</span>
+ <textarea dir="auto" rows="2" maxlength="1000">${esc(plan[i])}</textarea></label>`).join('')+
+ `<div class="actions">${action('export',t('Download text','Télécharger le texte','تنزيل النص'),true)}${action('print',printLabel())}</div>`;
+ all('.field textarea').forEach((box,i)=>{
+   const fit=()=>{box.style.height='auto';box.style.height=(box.scrollHeight+4)+'px'};
+   fit();box.oninput=()=>{plan[i]=box.value;save(key,plan);fit()}
+ });
+ $('#print').onclick=()=>window.print();
+ $('#export').onclick=()=>download('storyboard.txt',new Blob([plan.map((p,i)=>times[i]+' s · '+scenes[i]+'\n'+p).join('\n\n')],{type:'text/plain;charset=utf-8'}))
+}
+function luminance(hex){
+ const rgb=hex.slice(1).match(/../g).map(c=>parseInt(c,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+ return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722
+}
+function contrastRatio(a,b){
+ const x=luminance(a),y=luminance(b);
+ return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)
+}
+function contrast(){
+ const values=get('colors',[ink,'#fff9e9']);
+ const fields=[t('Text','Texte','النص'),t('Background','Fond','الخلفية')];
+ $('#work').innerHTML='<div class="duo">'+fields.map((name,i)=>`<div class="field">${name}<div class="color">
+ <input aria-label="${name}" type="color" value="${values[i]}"><input aria-label="${name} HEX" type="text" dir="ltr" spellcheck="false" maxlength="7" value="${values[i]}"></div></div>`).join('')+
+ `</div><div class="sample"><b>${t('Film night','Soirée cinéma','ليلة سينمائية')}</b>${t('Friday at the campus theatre','Vendredi au théâtre du campus','الجمعة في مسرح الجامعة')}</div>
+ <div role="status"><strong id="ratio" dir="ltr"></strong><p id="rating"></p></div>
+ <p>${t('WCAG AA contrast for normal text starts at 4.5:1. Large text needs 3:1.','Le contraste WCAG AA exige 4,5:1 pour un texte courant et 3:1 pour un grand texte.','يتطلب تباين WCAG AA نسبة 4.5:1 للنص العادي و3:1 للنص الكبير.')}</p>
+ <div class="actions">${action('swap',t('Swap colors','Inverser','تبديل اللونين'))}${action('clear',t('Reset','Réinitialiser','إعادة ضبط'))}</div>`;
+ function render(){
+   const r=contrastRatio(...values);
+   $('.sample').style.color=values[0];$('.sample').style.background=values[1];
+   $('#ratio').textContent=(Math.floor(r*100)/100).toFixed(2)+' : 1';
+   $('#rating').textContent=r>=4.5?t('AA · Passes for normal and large text','AA · Conforme pour les deux tailles','AA · ينجح للنص العادي والكبير'):r>=3?t('AA · Large text only','AA · Grand texte uniquement','AA · للنص الكبير فقط'):t('AA · Insufficient contrast','AA · Contraste insuffisant','AA · التباين غير كافٍ');
+   save('colors',values)
+ }
+ function sync(){
+   all('.color').forEach((pair,i)=>pair.querySelectorAll('input').forEach(input=>input.value=values[i]));render()
+ }
+ all('.color').forEach((pair,i)=>{
+   const [color,hex]=pair.querySelectorAll('input');
+   color.oninput=()=>{values[i]=hex.value=color.value;render()};
+   hex.oninput=()=>{
+     const value=hex.value.replace(/^#/,'');
+     if(/^[a-f\d]{6}$/i.test(value)){values[i]=color.value='#'+value;render()}
+     else $('#rating').textContent=t('Enter six hex digits, e.g. #142237.','Saisissez six chiffres hexadécimaux, par ex. #142237.','أدخل ست خانات سداسية مثل ‎#142237.')
+   };
+   hex.onblur=()=>{hex.value=values[i];render()}
+ });
+ $('#swap').onclick=()=>{values.reverse();sync()};
+ $('#clear').onclick=()=>{values.splice(0,2,ink,cream);sync()};
+ render()
+}
+localize();
+</script>
+</body>
+</html>
